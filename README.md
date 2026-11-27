@@ -103,13 +103,14 @@ Audits, plans and writes App Store Optimization for iOS apps, with every mechani
 
 #### [agent-gauntlet](https://github.com/n0an/agent-gauntlet)
 
-Runs a user story through a fixed pipeline of fresh-context subagents with deterministic quality gates - Uncle Bob's "run the gauntlet" agent workflow.
+Runs a user story through a fixed pipeline of fresh-context subagents with deterministic quality gates - Uncle Bob's "run the gauntlet" agent workflow, aligned with his published ub-mode and swarm-forge rules.
 
-- Five stages: **specifier** (Gherkin acceptance scenarios + QA procedure), **coder** (tests + implementation to green), **cleaner** (complexity + coverage), **hardener** (mutation testing), optional **qa** agent
-- Gates are numbers, not opinions: 100% tests green, complexity warn 6 / fail 8, coverage floor 70%, zero unjustified surviving mutants
-- Fresh context per stage, handoff through files; spec files are throwaway scaffolding that lives for one story cycle
+- Stages: **specifier** (numbered Gherkin scenarios + QA procedure), **coder** (test-first, to green), **cleaner** (CRAP + DRY gates), optional **architect** (boundaries, dependency direction), **hardener** (mutation testing), optional **qa** (UI check)
+- Gates are numbers, not opinions: tests green, per-function CRAP 6 (`complexity² × (1 − coverage)³ + complexity`), no new structural duplicates (Uncle Bob's dryer, 0.8), zero unjustified surviving mutants
+- One git worktree per stage, handoff files between them, an audit pass that refuses the first "done"; the run's only output is a branch to review
+- Optional human approval of the spec before any code is written (`--approve-spec`), and a premise check when a stage fails the same gate twice
 - Doubles as a Claude Code plugin: install it from this marketplace, then `/gauntlet <story>` drives the whole pipeline
-- Swift-first gate scripts (SwiftLint, muter) with documented equivalents for JS/Python/JVM/Rust (Stryker, mutmut, PIT, cargo-mutants)
+- CRAP and DRY gates work in any stack with a coverage export (lizard: 27 languages; dryer: Swift, TypeScript, Python, Go, Java, Rust, Clojure); mutation evidence from Muter (Swift) or any Mutation Testing Report JSON (StrykerJS runner bundled)
 
 #### [handoff](https://github.com/n0an/handoff-skill)
 
