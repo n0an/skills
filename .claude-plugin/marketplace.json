@@ -148,6 +148,15 @@
       },
       "description": "Extracts the real module graph of a repo and renders a single-file interactive explorer - modules, then files, then declaration names, never source",
       "version": "0.1.0"
+    },
+    {
+      "name": "crap-check",
+      "source": {
+        "source": "github",
+        "repo": "n0an/crap-check"
+      },
+      "description": "Ranks functions by the CRAP metric - cyclomatic complexity against test coverage - across languages, and drives the risky ones under threshold",
+      "version": "2.0.0"
     }
   ]
 }

@@ -154,6 +154,17 @@ Extracts the module graph a repository actually has and renders it as one self-c
 - Optional change-risk overlay from [crap-check](https://github.com/n0an/crap-check) puts a CRAP score on every function
 - One HTML file, no server or CDN, built on the documented `module-map/1` schema, so a new language needs only an extractor
 
+#### [crap-check](https://github.com/n0an/crap-check)
+
+Ranks functions by the CRAP metric - cyclomatic complexity weighed against test coverage - so an agent finds the code that is dangerous to change, then drives it under threshold.
+
+- The scoring loop: complexity for every function, a coverage export, a line-based join, and a ranked report with a hard exit code an agent or CI job can loop on
+- lizard as the default complexity source (27 languages, no compiler), with SwiftLint as an optional Swift-only bonus
+- Four coverage inputs: lcov `.info`, Cobertura XML, llvm-cov JSON, and an Xcode `.xcresult` read through `xccov`
+- Picks the fix from the number: coverage is cubed and complexity only squared, so tests come first and splitting the function only when 100% coverage is still over threshold
+- Catches the traps that produce confident nonsense, such as `llvm-cov --summary-only` reading as 0% coverage and regex-counted complexity
+- Feeds the change-risk overlay in `module-map`
+
 #### [ffmpeg](https://github.com/n0an/ffmpeg-skill)
 
 Categorized FFmpeg recipes for video automation pipelines, adapted from the Rendi FFmpeg cheatsheet.
@@ -204,6 +215,7 @@ npx skills add n0an/skills --skill widgets
 npx skills add n0an/skills --skill observability
 npx skills add n0an/skills --skill git-codebase-preflight
 npx skills add n0an/skills --skill module-map
+npx skills add n0an/skills --skill crap-check
 npx skills add n0an/skills --skill ffmpeg
 npx skills add n0an/skills --skill rich-html
 npx skills add n0an/skills --skill simplified-technical-language
