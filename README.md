@@ -143,6 +143,17 @@ Audits a repository through git history before reading source files.
 - Provides a prioritized list of files to inspect first
 - Works on any Git repository without reading source code
 
+#### [module-map](https://github.com/n0an/module-map)
+
+Extracts the module graph a repository actually has and renders it as one self-contained HTML file you can walk: modules, then submodules, then files, then declaration names, never source.
+
+- Parsed off disk, not drawn from memory: `Package.swift` products and targets, `project.pbxproj` native targets and remote SPM packages, and every `import` line
+- Drill-down instead of a wall diagram: dependency layers with dependents on top and foundations at the bottom, so an arrow pointing back up is a cycle
+- Edges that leave the screen become clickable `→ X` / `← X` chips, so a module's real coupling stays legible
+- Names with line numbers, never bodies: the map tells you where to open your editor and cannot leak code into a chat
+- Optional change-risk overlay from [crap-check](https://github.com/n0an/crap-check) puts a CRAP score on every function
+- One HTML file, no server or CDN, built on the documented `module-map/1` schema, so a new language needs only an extractor
+
 #### [ffmpeg](https://github.com/n0an/ffmpeg-skill)
 
 Categorized FFmpeg recipes for video automation pipelines, adapted from the Rendi FFmpeg cheatsheet.
@@ -192,6 +203,7 @@ npx skills add n0an/skills --skill background-execution
 npx skills add n0an/skills --skill widgets
 npx skills add n0an/skills --skill observability
 npx skills add n0an/skills --skill git-codebase-preflight
+npx skills add n0an/skills --skill module-map
 npx skills add n0an/skills --skill ffmpeg
 npx skills add n0an/skills --skill rich-html
 npx skills add n0an/skills --skill simplified-technical-language
