@@ -1,7 +1,9 @@
-# Skills
+<h1 align="center">Skills</h1>
 
-[![Agent Skills Compatible](https://img.shields.io/badge/Agent%20Skills-Compatible-purple.svg)](https://agentskills.io/home)
-![MIT License](https://img.shields.io/badge/license-MIT-lightgrey.svg)
+<p align="center">
+    <a href="https://agentskills.io/home"><img src="https://img.shields.io/badge/Agent%20Skills-Compatible-purple.svg" alt="Agent Skills Compatible" /></a>
+    <img src="https://img.shields.io/badge/license-MIT-lightgrey.svg" alt="MIT License" />
+</p>
 
 A collection of agent skills for Claude Code, Codex, Gemini, Cursor, and more.
 
